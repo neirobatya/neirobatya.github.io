@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рекламный ролик на заказ: ИИ-видео и монтаж — MATRIX AI</title>
+<meta name="description" content="Рекламный ролик на заказ: ИИ-видео без съёмки от 5 000 ₽, монтаж из ваших материалов от 4 000 ₽, оживление фото 150 ₽/шт. Срок от 3 дней.">
+<script>document.documentElement.className += " js";</script>
+<style>
+  /* ===== ЦВЕТА И БАЗА ===== */
+  :root{
+    --bg:#020604;
+    --panel:rgba(0,20,10,.72);
+    --green:#00ff66;
+    --green-2:#00c853;
+    --text:#c9ffdc;
+    --muted:#6fae8a;
+    --line:rgba(0,255,102,.22);
+    --line-strong:rgba(0,255,102,.5);
+    --font:"JetBrains Mono","Consolas","Courier New",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+    font-size:16px;
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* фон: падающий код + затемнение */
+  #matrix{position:fixed;inset:0;z-index:0;opacity:.32;pointer-events:none}
+  .overlay{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(0,255,102,.10),transparent 60%),
+      linear-gradient(180deg,rgba(2,6,4,.55),rgba(2,6,4,.72) 40%,rgba(2,6,4,.9));
+  }
+  .scan{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.10;
+    background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,255,102,.6) 2px 3px);
+  }
+  main,header,footer{position:relative;z-index:3}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;display:block}
+
+  /* ===== ШАПКА ===== */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(2,8,5,.88);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(8px);
+  }
+  .nav{display:flex;align-items:center;gap:24px;height:64px}
+  .logo{font-weight:700;font-size:18px;letter-spacing:1px;color:var(--green);white-space:nowrap}
+  .logo span{opacity:.55}
+  .nav-links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{color:var(--text);font-size:13px;opacity:.85}
+  .nav-links a:hover{color:var(--green);text-decoration:none}
+  .btn{
+    display:inline-block;padding:12px 22px;border:1px solid var(--green);
+    color:var(--green);background:rgba(0,255,102,.06);
+    font-family:var(--font);font-size:14px;cursor:pointer;
+    transition:.2s;text-transform:uppercase;letter-spacing:1px;
+  }
+  .btn:hover{background:var(--green);color:#02140a;text-decoration:none;box-shadow:0 0 24px rgba(0,255,102,.5)}
+  .btn.solid{background:var(--green);color:#02140a}
+  .btn.solid:hover{box-shadow:0 0 32px rgba(0,255,102,.75)}
+  .btn.small{padding:9px 16px;font-size:12px}
+  .nav{position:relative}
+  .nav .btn{margin-left:8px}
+  .burger{display:none;background:rgba(0,255,102,.06);border:1px solid var(--green);color:var(--green);
+    font-size:16px;line-height:1;padding:9px 12px;cursor:pointer;margin-left:auto}
+  @media (max-width:860px){
+    .burger{display:inline-block}
+    .nav .btn{margin-left:10px}
+    .nav-links{display:none;position:absolute;left:-20px;right:-20px;top:64px;flex-direction:column;
+      gap:0;margin:0;background:rgba(2,8,5,.98);border-bottom:1px solid var(--line);padding:6px 20px}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 0;font-size:15px;border-bottom:1px solid var(--line);opacity:1}
+  }
+
+  /* ===== ГЕРОЙ ===== */
+  .hero{padding:90px 0 70px;position:relative}
+  .badge{font-size:12px;color:var(--muted);letter-spacing:2px;margin-bottom:18px}
+  h1{
+    font-size:clamp(30px,5.5vw,58px);line-height:1.08;font-weight:700;
+    color:#eafff1;letter-spacing:.5px;position:relative;display:inline-block;
+    text-shadow:0 0 26px rgba(0,255,102,.55);
+  }
+  h1 .hl{color:var(--green)}
+  .glitch::before,.glitch::after{
+    content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+  }
+  .glitch::before{color:#00ffe1;clip-path:inset(0 0 62% 0);animation:g1 4s infinite linear alternate-reverse}
+  .glitch::after{color:#ff2e6a;clip-path:inset(58% 0 0 0);animation:g2 3.1s infinite linear alternate-reverse}
+  @keyframes g1{0%,92%,100%{transform:translate(0)}94%{transform:translate(-3px,-2px)}96%{transform:translate(3px,1px)}98%{transform:translate(-2px,2px)}}
+  @keyframes g2{0%,88%,100%{transform:translate(0)}90%{transform:translate(2px,2px)}93%{transform:translate(-3px,-1px)}97%{transform:translate(3px,-2px)}}
+  .sub{font-size:clamp(16px,2vw,20px);color:var(--text);max-width:720px;margin:22px 0 8px;opacity:.9}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .hero-note{margin-top:16px;font-size:13px;color:var(--muted)}
+
+  /* терминал */
+  .term{
+    margin-top:44px;max-width:720px;border:1px solid var(--line-strong);
+    background:rgba(0,15,8,.80);box-shadow:0 0 40px rgba(0,255,102,.12);
+  }
+  .term-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .term-bar i{width:10px;height:10px;border-radius:50%;background:#1e6b45;display:inline-block}
+  .term-bar i:first-child{background:#ff4d6d}
+  .term-bar i:nth-child(2){background:#ffd23f}
+  .term-body{padding:16px 18px;font-size:14px;min-height:150px;white-space:pre-wrap;color:#9dffc2}
+  .term-body .p{color:var(--green)}
+  .cursor{display:inline-block;width:9px;height:16px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ===== ОБЩИЕ СЕКЦИИ ===== */
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(22px,3.2vw,34px);margin-bottom:10px;color:#eafff1;letter-spacing:.5px}
+  h2 .num{color:var(--green);opacity:.7;margin-right:8px;font-size:.8em}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px;font-size:15px}
+
+  /* карточки */
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+  @media (max-width:560px){.g4{grid-template-columns:1fr}}
+  .card{
+    border:1px solid var(--line);background:var(--panel);padding:24px;position:relative;
+    transition:.25s;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;width:28px;height:1px;background:var(--green);opacity:.7}
+  .card:hover{border-color:var(--line-strong);box-shadow:0 0 30px rgba(0,255,102,.10);transform:translateY(-2px)}
+  .card .tag{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin-bottom:10px}
+  .card h3{font-size:19px;margin-bottom:10px;color:#eafff1}
+  .card p{color:var(--text);opacity:.82;font-size:14px}
+  .price{font-size:26px;color:var(--green);margin:14px 0 10px;font-weight:700}
+  .price small{font-size:12px;color:var(--muted);font-weight:400}
+  .ul{margin:10px 0 0 18px;font-size:14px;color:var(--text);opacity:.85}
+  .ul li{margin-bottom:6px}
+
+  /* доверие */
+  .trust{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .trust span{border:1px solid var(--line);padding:10px 16px;font-size:13px;color:var(--muted)}
+
+  /* калькулятор */
+  .quiz{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+  @media (max-width:900px){.quiz{grid-template-columns:1fr}}
+  .q{border:1px solid var(--line);padding:18px 20px;background:var(--panel);margin-bottom:14px}
+  .q label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px;letter-spacing:1px}
+  select,input,textarea{
+    width:100%;background:#02110a;border:1px solid var(--line);color:var(--text);
+    font-family:var(--font);font-size:15px;padding:11px 12px;outline:none;
+  }
+  select:focus,input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(0,255,102,.15)}
+  .quiz-result{border:1px solid var(--line-strong);padding:26px;background:rgba(0,30,15,.7);display:flex;flex-direction:column;justify-content:center}
+  .quiz-result .big{font-size:36px;color:var(--green);font-weight:700;margin:8px 0}
+  .quiz-result small{color:var(--muted);font-size:12px}
+  .quiz-result ul{margin:14px 0 0 18px;font-size:13px;opacity:.8}
+
+  /* шаги */
+  .steps{counter-reset:s}
+  .step{border-left:2px solid var(--line-strong);padding:6px 0 26px 22px;position:relative}
+  .step::before{
+    counter-increment:s;content:"0" counter(s);
+    position:absolute;left:-11px;top:0;background:var(--bg);
+    color:var(--green);font-size:12px;padding:0 4px;border:1px solid var(--line-strong);
+  }
+  .step h3{font-size:18px;margin-bottom:6px;color:#eafff1}
+  .step p{font-size:14px;opacity:.82}
+  .step:last-child{padding-bottom:0}
+
+  /* примеры */
+  .tile{
+    border:1px solid var(--line);background:#031007;aspect-ratio:16/9;display:flex;
+    align-items:center;justify-content:center;flex-direction:column;gap:10px;
+    color:var(--muted);font-size:13px;position:relative;overflow:hidden;cursor:pointer;
+  }
+  .tile:hover{border-color:var(--green);color:var(--green)}
+  .tile .play{font-size:26px;color:var(--green)}
+
+  /* список услуг */
+  .svc{width:100%;border-collapse:collapse;font-size:14px}
+  .svc td{border-bottom:1px solid var(--line);padding:12px 8px;vertical-align:top}
+  .svc td:last-child{text-align:right;white-space:nowrap;color:var(--green)}
+  .svc tr:hover td{background:rgba(0,255,102,.05)}
+  @media (max-width:640px){.svc td:first-child{font-size:13px}}
+
+  /* FAQ */
+  details{border:1px solid var(--line);background:var(--panel);margin-bottom:10px}
+  summary{padding:16px 20px;cursor:pointer;font-size:15px;color:#eafff1;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:14px;color:var(--green);font-size:18px}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 20px 18px;font-size:14px;color:var(--text);opacity:.85}
+
+  /* форма */
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form .full{grid-column:1/-1}
+  @media (max-width:700px){.form{grid-template-columns:1fr}}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .form-msg{margin-top:14px;font-size:14px;color:var(--green);display:none}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--muted)}
+  footer .row{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
+  /* появление при скролле */
+  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(18px);transition:.6s}
+  .js .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+  html{scroll-padding-top:70px}
+  #msgTxt{width:100%;margin-top:10px;min-height:130px}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="overlay"></div>
+<div class="scan"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">M://<span>AI</span></a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#calc">Рассчитать</a>
+      <a href="#work">Как работаем</a>
+      <a href="#examples">Примеры</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">☰</button>
+    <a class="btn small solid" href="#order">Заявка</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== ГЕРОЙ ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge">// ИИ-ВИДЕО · МОНТАЖ · РЕКЛАМА</div>
+      <h1 class="glitch" data-text="РЕКЛАМНЫЙ РОЛИК НА ЗАКАЗ"><span class="hl">РЕКЛАМНЫЙ РОЛИК</span><br>НА ЗАКАЗ</h1>
+      <p class="sub">ИИ-видео <b>без съёмки</b> и монтаж из ваших материалов. Сценарий, кадры, звук — берём на себя. Срок от 3 дней.</p>
+
+      <div class="hero-cta">
+        <a class="btn solid" href="#calc">Рассчитать стоимость</a>
+        <a class="btn" href="https://t.me/rennarrdd" target="_blank" rel="noopener">Обсудить в Telegram</a>
+      </div>
+      <div class="hero-note">Ролик до 30 секунд — от 5 000 ₽. В каждый ролик входит 2 круга правок. Или позвоните: <a href="tel:+79178824971">+7 917 882-49-71</a></div>
+
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>renat@matrix: ~</span></div>
+        <div class="term-body" id="term"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ДОВЕРИЕ ===== -->
+  <section>
+    <div class="wrap">
+      <h2><span class="num">01</span>Нам доверяют</h2>
+      <p class="lead">Сделали ролики для кафе, федераций, производств и небольших магазинов. Название и логотип клиента — по согласованию.</p>
+      <div class="trust">
+        <span>grEAT — сеть тайской кухни</span>
+        <span>МФРаТа</span>
+        <span>ООО «СТК»</span>
+        <span>и десятки малых бизнесов</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ДВА СПОСОБА ===== -->
+  <section id="services">
+    <div class="wrap">
+      <h2><span class="num">02</span>Два способа сделать рекламный ролик</h2>
+      <p class="lead">Выбери, что подходит: полностью сгенерировать видео нейросетью или смонтировать ролик из твоих фото и видео.</p>
+
+      <div class="grid g2">
+        <div class="card reveal">
+          <div class="tag">// БЕЗ СЪЁМКИ</div>
+          <h3>ИИ-ролик до 30 секунд</h3>
+          <p>Пишем сценарий, согласуем с тобой кадры, генерируем сцены, делаем звук и монтаж.</p>
+          <div class="price">от 5 000 ₽</div>
+          <ul class="ul">
+            <li>Сценарий ролика</li>
+            <li>Согласование кадров до генерации</li>
+            <li>Генерация сцен с помощью ИИ</li>
+            <li>Звук и монтаж</li>
+            <li>Срок от 3 дней</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="tag">// ИЗ ТВОИХ МАТЕРИАЛОВ</div>
+          <h3>Монтаж рекламного ролика</h3>
+          <p>Собираем ролик из твоих видео и фото: титры, графика, музыка.</p>
+          <div class="price">от 4 000 ₽</div>
+          <ul class="ul">
+            <li>Короткий ролик до 30 секунд</li>
+            <li>Анимированные титры и графика</li>
+            <li>Музыка и звук</li>
+            <li>Можно добавить сгенерированные кадры</li>
+            <li>Срок 1–3 дня</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="tag">// ОЖИВЛЕНИЕ ФОТО</div>
+          <h3>Оживление фото</h3>
+          <p>Превращаем фотографию в короткое видео с помощью ИИ.</p>
+          <div class="price">150 ₽ <small>/ шт.</small></div>
+          <ul class="ul">
+            <li>Фото товара, портрет, интерьер</li>
+            <li>Короткий динамичный фрагмент</li>
+            <li>Подходит для Reels и карточек</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="tag">// ЕСЛИ ИДЕИ ПОКА НЕТ</div>
+          <h3>Сценарий и референсы</h3>
+          <p>Напишем сценарий и подберём референсы под твою задачу.</p>
+          <div class="price">от 1 500 ₽</div>
+          <ul class="ul">
+            <li>Написание сценария</li>
+            <li>Подбор референсов</li>
+            <li>Обсуждение идей</li>
+            <li>За один ролик короткого формата</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КАЛЬКУЛЯТОР ===== -->
+  <section id="calc">
+    <div class="wrap">
+      <h2><span class="num">03</span>Сколько будет стоить твой ролик</h2>
+      <p class="lead">Ответь на 2–3 вопроса — сразу покажем ориентировочную цену. Точный расчёт пришлём туда, где тебе удобно: Telegram, WhatsApp или на почту.</p>
+
+      <div class="quiz">
+        <div>
+          <div class="q">
+            <label>ЧТО НУЖНО СДЕЛАТЬ?</label>
+            <select id="q1">
+              <option value="ai|5000">ИИ-ролик без съёмки — от 5 000 ₽</option>
+              <option value="mont|4000">Монтаж из моих видео и фото — от 4 000 ₽</option>
+              <option value="reels|2000">Короткий ролик (Reels, Shorts) — от 2 000 ₽</option>
+              <option value="photo|150">Оживление фото — 150 ₽/шт</option>
+              <option value="script|1500">Только сценарий и референсы — от 1 500 ₽</option>
+            </select>
+          </div>
+          <div class="q">
+            <label>ДЛИТЕЛЬНОСТЬ</label>
+            <select id="q2">
+              <option value="1">до 15 секунд</option>
+              <option value="1.3">15–30 секунд</option>
+              <option value="1.6">30–60 секунд</option>
+              <option value="2.2">больше минуты</option>
+            </select>
+          </div>
+          <div class="q">
+            <label>СРОЧНОСТЬ</label>
+            <select id="q3">
+              <option value="1">Обычный срок (от 3 дней)</option>
+              <option value="1.5">Срочно, за 24 часа (+50%)</option>
+            </select>
+          </div>
+          <div class="q">
+            <label>СКОЛЬКО ПРАВОК</label>
+            <select id="q4">
+              <option value="1">2 круга правок — входит в цену</option>
+              <option value="1.15">Больше правок — обсудим</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quiz-result">
+          <div class="tag">// ОРИЕНТИРОВОЧНАЯ СТОИМОСТЬ</div>
+          <div class="big" id="calcPrice">от 5 000 ₽</div>
+          <small>Точную цену называем после брифа: зависит от числа сцен, персонажей и сложности кадров.</small>
+          <ul>
+            <li>2 круга правок включены</li>
+            <li>Возврат предоплаты — по условия договорённости</li>
+            <li>Срочный заказ +50%</li>
+          </ul>
+          <a class="btn solid" style="margin-top:18px;text-align:center" href="#order">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПОЧЕМУ ДОРОЖЕ ===== -->
+  <section>
+    <div class="wrap">
+      <h2><span class="num">04</span>Почему ИИ-ролик стоит дороже монтажа</h2>
+      <p class="lead">В ИИ-ролике мы делаем больше работы: придумываем, согласуем и только потом генерируем. При монтаже основа уже есть — твои видео и фото.</p>
+
+      <div class="grid g3">
+        <div class="card reveal">
+          <div class="tag">// 01</div>
+          <h3>Сценарий</h3>
+          <p>Придумываем идею, текст и раскадровку под твой бизнес и задачу.</p>
+        </div>
+        <div class="card reveal">
+          <div class="tag">// 02</div>
+          <h3>Согласование кадров</h3>
+          <p>Показываем раскадровку и согласуем кадры до того, как генерировать. Ничего лишнего.</p>
+        </div>
+        <div class="card reveal">
+          <div class="tag">// 03</div>
+          <h3>Генерация и сборка</h3>
+          <p>Генерируем сцены нейросетью, подбираем звук, собираем ролик и делаем 2 круга правок.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КАК РАБОТАЕМ ===== -->
+  <section id="work">
+    <div class="wrap">
+      <h2><span class="num">05</span>Как работаем</h2>
+      <p class="lead">Четыре простых шага — от сообщения в Telegram до готового ролика.</p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Бриф</h3>
+          <p>Ты рассказываешь, что рекламируем, для кого и где будет показываться ролик. Это 5–10 минут переписки.</p>
+        </div>
+        <div class="step">
+          <h3>Сценарий и кадры</h3>
+          <p>Присылаем сценарий и раскадровку. Правим, пока тебе не понравится.</p>
+        </div>
+        <div class="step">
+          <h3>Производство</h3>
+          <p>Генерируем сцены, подбираем звук, монтируем. Ты видишь промежуточный результат.</p>
+        </div>
+        <div class="step">
+          <h3>Правки и сдача</h3>
+          <p>Вносим 2 круга правок и отдаём готовый файл в нужном формате: 16:9, 9:16 или 1:1.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПРИМЕРЫ ===== -->
+  <section id="examples">
+    <div class="wrap">
+      <h2><span class="num">06</span>Примеры ИИ-роликов</h2>
+      <p class="lead">Здесь будут твои работы. Пока — заглушки: вставь ссылки на видео или замени блоки на &lt;video&gt;.</p>
+
+      <div class="grid g3">
+        <div class="tile" data-video=""><span class="play">▶</span><span>Ролик для кафе</span><span>0:30 · ИИ</span></div>
+        <div class="tile" data-video=""><span class="play">▶</span><span>Ролик для автосервиса</span><span>0:25 · ИИ</span></div>
+        <div class="tile" data-video=""><span class="play">▶</span><span>Промо для магазина</span><span>0:15 · Reels</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ГДЕ ИСПОЛЬЗОВАТЬ ===== -->
+  <section>
+    <div class="wrap">
+      <h2><span class="num">07</span>Где использовать ролик</h2>
+      <div class="grid g3">
+        <div class="card reveal">
+          <div class="tag">// РЕКЛАМА</div>
+          <h3>Реклама в интернете</h3>
+          <p>Яндекс Директ, ВКонтакте, Telegram Ads — короткий ролик цепляет лучше баннера.</p>
+        </div>
+        <div class="card reveal">
+          <div class="tag">// СОЦСЕТИ</div>
+          <h3>Соцсети</h3>
+          <p>Reels, Shorts, TikTok, VK Клипы — вертикальный формат — бесплатный охват.</p>
+        </div>
+        <div class="card reveal">
+          <div class="tag">// САЙТ И ЭКРАНЫ</div>
+          <h3>Сайт и экраны</h3>
+          <p>Первый экран сайта, презентация, экран в офисе или на выставке.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ВСЕ УСЛУГИ ===== -->
+  <section>
+    <div class="wrap">
+      <h2><span class="num">08</span>Все услуги</h2>
+      <p class="lead">Кроме роликов — делаем сайты, дизайн, ИИ-ассистентов и ИИ-песни.</p>
+
+      <table class="svc">
+        <tr><td><b>Видео и ИИ</b></td><td></td></tr>
+        <tr><td>ИИ-ролик до 30 секунд</td><td>от 5 000 ₽</td></tr>
+        <tr><td>Монтаж рекламного ролика до 30 секунд</td><td>от 4 000 ₽</td></tr>
+        <tr><td>Оживление фото</td><td>150 ₽/шт.</td></tr>
+        <tr><td>Сценарий и референсы</td><td>от 1 500 ₽</td></tr>
+        <tr><td>2D-анимация</td><td>по договорённости</td></tr>
+        <tr><td>Видеомонтаж (Reels, Shorts)</td><td>от 2 000 ₽</td></tr>
+        <tr><td>Видеоинструкции</td><td>по договорённости</td></tr>
+        <tr><td>ИИ-песня на заказ (текст + музыка + вокал)</td><td>500 ₽</td></tr>
+        <tr><td><b>Сайты и продвижение</b></td><td></td></tr>
+        <tr><td>Создание сайтов</td><td>по договорённости</td></tr>
+        <tr><td>Яндекс Директ + сайт</td><td>по договорённости</td></tr>
+        <tr><td>SEO-продвижение</td><td>по договорённости</td></tr>
+        <tr><td>Аудит сайта</td><td>по договорённости</td></tr>
+        <tr><td>Яндекс Бизнес и Карты</td><td>по договорённости</td></tr>
+        <tr><td>Поддержка сайтов</td><td>по договорённости</td></tr>
+        <tr><td><b>Дизайн и соцсети</b></td><td></td></tr>
+        <tr><td>Презентации</td><td>по договорённости</td></tr>
+        <tr><td>Рекламные баннеры</td><td>по договорённости</td></tr>
+        <tr><td>Карточки для маркетплейсов</td><td>по договорённости</td></tr>
+        <tr><td><b>ИИ и игры</b></td><td></td></tr>
+        <tr><td>Внедрение ИИ и ИИ-ассистенты</td><td>по договорённости</td></tr>
+        <tr><td>Игры для бизнеса</td><td>по договорённости</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="wrap">
+      <h2><span class="num">09</span>Вопросы и ответы</h2>
+
+      <details open>
+        <summary>Сколько стоит рекламный ролик?</summary>
+        <div class="a">Ролик до 30 секунд, смонтированный из ваших видео и фото, — от 4 000 ₽. ИИ-ролик до 30 секунд — от 5 000 ₽. Точную цену называем после брифа: она зависит от числа сцен, персонажей и сложности кадров.</div>
+      </details>
+      <details>
+        <summary>Почему ИИ-ролик дороже монтажа?</summary>
+        <div class="a">В ИИ-ролике мы делаем больше работы: пишем сценарий, собираем раскадровку, согласуем с вами кадры и только потом генерируем сцены, подбираем звук и собираем ролик. При монтаже основа уже есть — ваши видео и фото.</div>
+      </details>
+      <details>
+        <summary>Сколько делается ролик?</summary>
+        <div class="a">ИИ-ролик — от 3 дней, срок зависит от сложности. Монтаж из готовых материалов — обычно 1–3 дня. Срочно, за 24 часа, — с доплатой 50%.</div>
+      </details>
+      <details>
+        <summary>Что нужно от меня для начала?</summary>
+        <div class="a">Рассказать, что рекламируем, для кого и где будет показываться ролик. Если есть свои фото и видео — пришлите. Если нет — сделаем ИИ-ролик без съёмки.</div>
+      </details>
+      <details>
+        <summary>В каком формате вы отдаёте ролик?</summary>
+        <div class="a">Горизонтальный 16:9 — для сайта и YouTube, вертикальный 9:16 — для Reels и Shorts, квадрат 1:1 — для ленты. По договорённости — все три.</div>
+      </details>
+      <details>
+        <summary>Сколько правок входит в стоимость?</summary>
+        <div class="a">Два круга правок в каждый ролик. Если нужно больше — обсудим отдельно.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== ФОРМА ===== -->
+  <section id="order">
+    <div class="wrap">
+      <h2><span class="num">10</span>Расскажи, что нужно прорекламировать</h2>
+      <p class="lead">Заполни форму — откроется готовое сообщение с заявкой. Отправь его в Telegram — ответим в течение дня.</p>
+
+      <form class="form" id="orderForm">
+        <div>
+          <input id="fName" placeholder="Как вас зовут" required>
+        </div>
+        <div>
+          <input id="fContact" placeholder="Телефон или Telegram" required>
+        </div>
+        <div class="full">
+          <select id="fWhat">
+            <option>ИИ-ролик без съёмки</option>
+            <option>Монтаж рекламного ролика</option>
+            <option>Reels и короткие ролики</option>
+            <option>Оживление фото</option>
+            <option>Сценарий и референсы</option>
+            <option>Другое / нужна консультация</option>
+          </select>
+        </div>
+        <div class="full">
+          <textarea id="fText" rows="4" placeholder="Что рекламируем, где будет показываться, сроки"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn solid" type="submit">Отправить заявку</button>
+          <div class="hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</div>
+          <div class="form-msg" id="formMsg"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>© 2026 M://AI — рекламные ролики и нейросети</div>
+    <div>
+      <a href="tel:+79178824971">+7 917 882-49-71</a> ·
+      <a href="https://t.me/rennarrdd" target="_blank" rel="noopener">@rennarrdd</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   НАСТРОЙКИ — меняй только здесь
+   ========================================================== */
+const CONFIG = {
+  phone: "+7 917 882-49-71",
+  telegram: "https://t.me/rennarrdd",
+  telegramName: "@rennarrdd",
+  // Адрес Cloudflare Worker, который пересылает заявки в Telegram (см. worker.js).
+  // Пока пусто — форма работает в ручном режиме (копирование текста).
+  formEndpoint: ""
+};
+
+/* ===== 1. Падающий код (Матрица) ===== */
+(function(){
+  const c = document.getElementById("matrix"), x = c.getContext("2d");
+  const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノABCDEF®$#%&".split("");
+  let cols, drops, fs = 14;
+  function resize(){
+    c.width = innerWidth; c.height = innerHeight;
+    cols = Math.floor(c.width / fs);
+    drops = Array(cols).fill(1).map(()=>Math.random()*c.height/fs);
+  }
+  resize(); addEventListener("resize", resize);
+  function draw(){
+    if(document.hidden) return;
+    x.fillStyle = "rgba(2,6,4,.10)";
+    x.fillRect(0,0,c.width,c.height);
+    x.font = fs + "px monospace";
+    for (let i=0;i<drops.length;i++){
+      const ch = chars[Math.floor(Math.random()*chars.length)];
+      const y = drops[i]*fs;
+      x.fillStyle = Math.random() > .985 ? "#ffffff" : "#00ff66";
+      x.fillText(ch, i*fs, y);
+      if (y > c.height && Math.random() > .975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  setInterval(draw, 50);
+})();
+
+/* ===== 2. Печатающийся терминал ===== */
+(function(){
+  const el = document.getElementById("term");
+  const lines = [
+    "> init matrix_protocol ...",
+    "> load neural_network.cfg ... OK",
+    "> сценарий: 3 сцены, 30 секунд",
+    "> генерация кадров ... 24 fps",
+    "> звук: включён",
+    "> ролик готов. 2 круга правок внутри.",
+    "> ваш ход, Нео. Выбирайте задачу."
+  ];
+  let li = 0, ci = 0, out = "";
+  function type(){
+    if (li >= lines.length){ el.innerHTML = out + '<span class="cursor"></span>'; return; }
+    const line = lines[li];
+    if (ci < line.length){
+      el.innerHTML = out + '<span class="p">' + escapeHtml(line.slice(0, ++ci)) + '</span><span class="cursor"></span>';
+      setTimeout(type, 22);
+    } else {
+      out += line + "\n"; li++; ci = 0;
+      setTimeout(type, 320);
+    }
+  }
+  function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  type();
+})();
+
+/* ===== 3. Калькулятор ===== */
+(function(){
+  const q1=document.getElementById("q1"), q2=document.getElementById("q2"),
+        q3=document.getElementById("q3"), q4=document.getElementById("q4"),
+        out=document.getElementById("calcPrice");
+  function calc(){
+    const base = parseFloat(q1.value.split("|")[1]);
+    const mult = parseFloat(q2.value) * parseFloat(q3.value) * parseFloat(q4.value);
+    let price = Math.round(base * mult / 500) * 500;
+    if (price < base) price = base;
+    const isPhoto = q1.value.startsWith("photo");
+    out.textContent = isPhoto ? "150 ₽/шт." : "от " + price.toLocaleString("ru-RU") + " ₽";
+  }
+  [q1,q2,q3,q4].forEach(s => s.addEventListener("change", calc));
+  calc();
+})();
+
+/* ===== 4. Появление блоков при скролле ===== */
+(function(){
+  const els = document.querySelectorAll(".reveal");
+  const show = el => el.classList.add("on");
+  if(!("IntersectionObserver" in window)){ els.forEach(show); return; }
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ show(e.target); io.unobserve(e.target);} });
+  },{threshold:.05,rootMargin:"0px 0px -40px 0px"});
+  els.forEach(el=>io.observe(el));
+  // страховка: если блоки уже рядом с экраном или браузер не дал observer сработать — показываем
+  function revealNear(){
+    els.forEach(el=>{ if(el.classList.contains("on")) return;
+      const r = el.getBoundingClientRect();
+      if(r.top < innerHeight * 1.5 && r.bottom > -200) show(el);
+    });
+  }
+  window.addEventListener("load", revealNear);
+  window.addEventListener("scroll", revealNear, {passive:true});
+  window.addEventListener("resize", revealNear);
+  setTimeout(()=>els.forEach(show), 3500);
+})();
+
+/* ===== 4b. Мобильное меню ===== */
+(function(){
+  const b = document.getElementById("burger"), m = document.querySelector(".nav-links");
+  if(!b || !m) return;
+  b.addEventListener("click", ()=>{
+    const open = m.classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "✕" : "☰";
+  });
+  m.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>{
+    m.classList.remove("open"); b.textContent = "☰"; b.setAttribute("aria-expanded","false");
+  }));
+})();
+
+/* ===== 5. Форма заявки: отправка в Telegram через бота (Cloudflare Worker) ===== */
+(function(){
+  const form = document.getElementById("orderForm"), msg = document.getElementById("formMsg");
+
+  function manualFallback(message){
+    msg.style.display = "block";
+    msg.innerHTML = "Заявка сформирована. Скопируйте текст и отправьте в Telegram " +
+      '<a href="' + CONFIG.telegram + '" target="_blank" rel="noopener">' + CONFIG.telegramName + '</a>' +
+      '<br><textarea rows="6" style="margin-top:10px" id="msgTxt"></textarea>' +
+      '<br><button type="button" class="btn small" id="copyBtn">Скопировать</button>';
+    document.getElementById("msgTxt").value = message;
+    document.getElementById("copyBtn").addEventListener("click", function(){
+      const t = document.getElementById("msgTxt"), btn = this;
+      const done = () => { btn.textContent = "Скопировано ✓"; };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t.value).then(done, ()=>{ t.select(); document.execCommand("copy"); done(); });
+      } else { t.select(); document.execCommand("copy"); done(); }
+    });
+    window.open(CONFIG.telegram, "_blank");
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    const name = document.getElementById("fName").value.trim();
+    const contact = document.getElementById("fContact").value.trim();
+    const what = document.getElementById("fWhat").value;
+    const text = document.getElementById("fText").value.trim();
+    const price = document.getElementById("calcPrice").textContent;
+    const message =
+      "Заявка с сайта\n" +
+      "Имя: " + name + "\n" +
+      "Связь: " + contact + "\n" +
+      "Что нужно: " + what + "\n" +
+      "Детали: " + (text || "—") + "\n" +
+      "Ориентировочная цена: " + price;
+
+    // Если Worker не настроен — старый ручной режим
+    if(!CONFIG.formEndpoint){ manualFallback(message); return; }
+
+    const btn = form.querySelector('button[type="submit"]');
+    const old = btn ? btn.textContent : "";
+    if(btn){ btn.disabled = true; btn.textContent = "Отправляем…"; }
+    msg.style.display = "block";
+    msg.textContent = "Отправляем заявку…";
+
+    fetch(CONFIG.formEndpoint, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ name: name, contact: contact, what: what, text: text, price: price })
+    })
+    .then(r => r.ok ? r.json().catch(()=>({ok:true})) : Promise.reject(r))
+    .then(() => {
+      msg.innerHTML = "Заявка отправлена ✓ Мы ответим вам в течение дня. Если хотите ускорить — напишите нам " +
+        '<a href="' + CONFIG.telegram + '" target="_blank" rel="noopener">' + CONFIG.telegramName + '</a>';
+      form.reset();
+    })
+    .catch(() => {
+      msg.innerHTML = "Не получилось отправить автоматически. Запасной вариант:";
+      manualFallback(message);
+    })
+    .finally(() => {
+      if(btn){ btn.disabled = false; btn.textContent = old; }
+    });
+  });
+})();
+
+/* ===== 6. Плитки примеров: подставь ссылки в data-video ===== */
+document.querySelectorAll(".tile").forEach(t=>{
+  t.addEventListener("click", ()=>{
+    if(t.dataset.video) window.open(t.dataset.video, "_blank");
+  });
+});
+</script>
+</body>
+</html>
