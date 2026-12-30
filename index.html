@@ -31,13 +31,14 @@
     -webkit-font-smoothing:antialiased;
   }
   /* фон: падающий код + затемнение */
-  #matrix{position:fixed;inset:0;z-index:0;opacity:.32;pointer-events:none}
+  #matrix{position:fixed;inset:0;z-index:0;opacity:.62;pointer-events:none;filter:saturate(1.25) brightness(1.25)}
+  #neural{position:fixed;inset:0;z-index:2;opacity:.85;pointer-events:none}
   .overlay{position:fixed;inset:0;z-index:1;pointer-events:none;
     background:
-      radial-gradient(ellipse at 50% 0%,rgba(0,255,102,.10),transparent 60%),
-      linear-gradient(180deg,rgba(2,6,4,.55),rgba(2,6,4,.72) 40%,rgba(2,6,4,.9));
+      radial-gradient(ellipse at 50% 0%,rgba(0,255,102,.14),transparent 60%),
+      linear-gradient(180deg,rgba(2,6,4,.34),rgba(2,6,4,.52) 40%,rgba(2,6,4,.74));
   }
-  .scan{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.10;
+  .scan{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.08;
     background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,255,102,.6) 2px 3px);
   }
   main,header,footer{position:relative;z-index:3}
@@ -84,6 +85,17 @@
 
   /* ===== ГЕРОЙ ===== */
   .hero{padding:90px 0 70px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:start}
+  .hero-photo{position:relative;border:1px solid var(--line-strong);background:#020a05;
+    box-shadow:0 0 60px rgba(0,255,102,.28),inset 0 0 40px rgba(0,255,102,.08);
+    overflow:hidden;height:min(620px,76vh);max-width:460px;justify-self:end;width:100%}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+  .hero-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,255,102,.06),transparent 35%,rgba(2,6,4,.55));}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:22px}
+    .hero-photo{justify-self:center;max-width:340px;height:min(460px,60vh)}
+  }
   .badge{font-size:12px;color:var(--muted);letter-spacing:2px;margin-bottom:18px}
   h1{
     font-size:clamp(30px,5.5vw,58px);line-height:1.08;font-weight:700;
@@ -221,6 +233,7 @@
 
 <canvas id="matrix"></canvas>
 <div class="overlay"></div>
+<canvas id="neural"></canvas>
 <div class="scan"></div>
 
 <header>
@@ -242,7 +255,8 @@
 
   <!-- ===== ГЕРОЙ ===== -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
       <div class="badge">// ИИ-ВИДЕО · МОНТАЖ · РЕКЛАМА</div>
       <h1 class="glitch" data-text="РЕКЛАМНЫЙ РОЛИК НА ЗАКАЗ"><span class="hl">РЕКЛАМНЫЙ РОЛИК</span><br>НА ЗАКАЗ</h1>
       <p class="sub">ИИ-видео <b>без съёмки</b> и монтаж из ваших материалов. Сценарий, кадры, звук — берём на себя. Срок от 3 дней.</p>
@@ -252,7 +266,14 @@
         <a class="btn" href="https://t.me/rennarrdd" target="_blank" rel="noopener">Обсудить в Telegram</a>
       </div>
       <div class="hero-note">Ролик до 30 секунд — от 5 000 ₽. В каждый ролик входит 2 круга правок. Или позвоните: <a href="tel:+79178824971">+7 917 882-49-71</a></div>
+      </div>
 
+      <div class="hero-photo">
+        <img src="renat.jpg" alt="Ренат — автор проекта M://AI" width="900" height="1600" loading="eager">
+      </div>
+    </div>
+
+    <div class="wrap">
       <div class="term">
         <div class="term-bar"><i></i><i></i><i></i><span>renat@matrix: ~</span></div>
         <div class="term-body" id="term"></div>
@@ -260,31 +281,17 @@
     </div>
   </section>
 
-  <!-- ===== ДОВЕРИЕ ===== -->
-  <section>
-    <div class="wrap">
-      <h2><span class="num">01</span>Нам доверяют</h2>
-      <p class="lead">Сделали ролики для кафе, федераций, производств и небольших магазинов. Название и логотип клиента — по согласованию.</p>
-      <div class="trust">
-        <span>grEAT — сеть тайской кухни</span>
-        <span>МФРаТа</span>
-        <span>ООО «СТК»</span>
-        <span>и десятки малых бизнесов</span>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== ДВА СПОСОБА ===== -->
   <section id="services">
     <div class="wrap">
-      <h2><span class="num">02</span>Два способа сделать рекламный ролик</h2>
-      <p class="lead">Выбери, что подходит: полностью сгенерировать видео нейросетью или смонтировать ролик из твоих фото и видео.</p>
+      <h2><span class="num">01</span>Два способа сделать рекламный ролик</h2>
+      <p class="lead">Выберите, что подходит: полностью сгенерировать видео нейросетью или смонтировать ролик из ваших фото и видео.</p>
 
       <div class="grid g2">
         <div class="card reveal">
           <div class="tag">// БЕЗ СЪЁМКИ</div>
           <h3>ИИ-ролик до 30 секунд</h3>
-          <p>Пишем сценарий, согласуем с тобой кадры, генерируем сцены, делаем звук и монтаж.</p>
+          <p>Пишем сценарий, согласуем с вами кадры, генерируем сцены, делаем звук и монтаж.</p>
           <div class="price">от 5 000 ₽</div>
           <ul class="ul">
             <li>Сценарий ролика</li>
@@ -296,9 +303,9 @@
         </div>
 
         <div class="card reveal">
-          <div class="tag">// ИЗ ТВОИХ МАТЕРИАЛОВ</div>
+          <div class="tag">// ИЗ ВАШИХ МАТЕРИАЛОВ</div>
           <h3>Монтаж рекламного ролика</h3>
-          <p>Собираем ролик из твоих видео и фото: титры, графика, музыка.</p>
+          <p>Собираем ролик из ваших видео и фото: титры, графика, музыка.</p>
           <div class="price">от 4 000 ₽</div>
           <ul class="ul">
             <li>Короткий ролик до 30 секунд</li>
@@ -324,7 +331,7 @@
         <div class="card reveal">
           <div class="tag">// ЕСЛИ ИДЕИ ПОКА НЕТ</div>
           <h3>Сценарий и референсы</h3>
-          <p>Напишем сценарий и подберём референсы под твою задачу.</p>
+          <p>Напишем сценарий и подберём референсы под вашу задачу.</p>
           <div class="price">от 1 500 ₽</div>
           <ul class="ul">
             <li>Написание сценария</li>
@@ -340,8 +347,8 @@
   <!-- ===== КАЛЬКУЛЯТОР ===== -->
   <section id="calc">
     <div class="wrap">
-      <h2><span class="num">03</span>Сколько будет стоить твой ролик</h2>
-      <p class="lead">Ответь на 2–3 вопроса — сразу покажем ориентировочную цену. Точный расчёт пришлём туда, где тебе удобно: Telegram, WhatsApp или на почту.</p>
+      <h2><span class="num">02</span>Сколько будет стоить ваш ролик</h2>
+      <p class="lead">Ответьте на 2–3 вопроса — сразу покажем ориентировочную цену. Точный расчёт пришлём туда, где вам удобно: Telegram, WhatsApp или на почту.</p>
 
       <div class="quiz">
         <div>
@@ -398,14 +405,14 @@
   <!-- ===== ПОЧЕМУ ДОРОЖЕ ===== -->
   <section>
     <div class="wrap">
-      <h2><span class="num">04</span>Почему ИИ-ролик стоит дороже монтажа</h2>
-      <p class="lead">В ИИ-ролике мы делаем больше работы: придумываем, согласуем и только потом генерируем. При монтаже основа уже есть — твои видео и фото.</p>
+      <h2><span class="num">03</span>Почему ИИ-ролик стоит дороже монтажа</h2>
+      <p class="lead">В ИИ-ролике мы делаем больше работы: придумываем, согласуем и только потом генерируем. При монтаже основа уже есть — ваши видео и фото.</p>
 
       <div class="grid g3">
         <div class="card reveal">
           <div class="tag">// 01</div>
           <h3>Сценарий</h3>
-          <p>Придумываем идею, текст и раскадровку под твой бизнес и задачу.</p>
+          <p>Придумываем идею, текст и раскадровку под ваш бизнес и задачу.</p>
         </div>
         <div class="card reveal">
           <div class="tag">// 02</div>
@@ -424,21 +431,21 @@
   <!-- ===== КАК РАБОТАЕМ ===== -->
   <section id="work">
     <div class="wrap">
-      <h2><span class="num">05</span>Как работаем</h2>
+      <h2><span class="num">04</span>Как работаем</h2>
       <p class="lead">Четыре простых шага — от сообщения в Telegram до готового ролика.</p>
 
       <div class="steps">
         <div class="step">
           <h3>Бриф</h3>
-          <p>Ты рассказываешь, что рекламируем, для кого и где будет показываться ролик. Это 5–10 минут переписки.</p>
+          <p>Вы рассказываете, что рекламируем, для кого и где будет показываться ролик. Это 5–10 минут переписки.</p>
         </div>
         <div class="step">
           <h3>Сценарий и кадры</h3>
-          <p>Присылаем сценарий и раскадровку. Правим, пока тебе не понравится.</p>
+          <p>Присылаем сценарий и раскадровку. Правим, пока вам не понравится.</p>
         </div>
         <div class="step">
           <h3>Производство</h3>
-          <p>Генерируем сцены, подбираем звук, монтируем. Ты видишь промежуточный результат.</p>
+          <p>Генерируем сцены, подбираем звук, монтируем. Вы видите промежуточный результат.</p>
         </div>
         <div class="step">
           <h3>Правки и сдача</h3>
@@ -451,8 +458,7 @@
   <!-- ===== ПРИМЕРЫ ===== -->
   <section id="examples">
     <div class="wrap">
-      <h2><span class="num">06</span>Примеры ИИ-роликов</h2>
-      <p class="lead">Здесь будут твои работы. Пока — заглушки: вставь ссылки на видео или замени блоки на &lt;video&gt;.</p>
+      <h2><span class="num">05</span>Примеры ИИ-роликов</h2>
 
       <div class="grid g3">
         <div class="tile" data-video=""><span class="play">▶</span><span>Ролик для кафе</span><span>0:30 · ИИ</span></div>
@@ -465,7 +471,7 @@
   <!-- ===== ГДЕ ИСПОЛЬЗОВАТЬ ===== -->
   <section>
     <div class="wrap">
-      <h2><span class="num">07</span>Где использовать ролик</h2>
+      <h2><span class="num">06</span>Где использовать ролик</h2>
       <div class="grid g3">
         <div class="card reveal">
           <div class="tag">// РЕКЛАМА</div>
@@ -489,7 +495,7 @@
   <!-- ===== ВСЕ УСЛУГИ ===== -->
   <section>
     <div class="wrap">
-      <h2><span class="num">08</span>Все услуги</h2>
+      <h2><span class="num">07</span>Все услуги</h2>
       <p class="lead">Кроме роликов — делаем сайты, дизайн, ИИ-ассистентов и ИИ-песни.</p>
 
       <table class="svc">
@@ -523,7 +529,7 @@
   <!-- ===== FAQ ===== -->
   <section id="faq">
     <div class="wrap">
-      <h2><span class="num">09</span>Вопросы и ответы</h2>
+      <h2><span class="num">08</span>Вопросы и ответы</h2>
 
       <details open>
         <summary>Сколько стоит рекламный ролик?</summary>
@@ -555,8 +561,8 @@
   <!-- ===== ФОРМА ===== -->
   <section id="order">
     <div class="wrap">
-      <h2><span class="num">10</span>Расскажи, что нужно прорекламировать</h2>
-      <p class="lead">Заполни форму — откроется готовое сообщение с заявкой. Отправь его в Telegram — ответим в течение дня.</p>
+      <h2><span class="num">09</span>Расскажите, что нужно прорекламировать</h2>
+      <p class="lead">Заполните форму — откроется готовое сообщение с заявкой. Отправьте его в Telegram — ответим в течение дня.</p>
 
       <form class="form" id="orderForm">
         <div>
@@ -625,19 +631,147 @@ const CONFIG = {
   resize(); addEventListener("resize", resize);
   function draw(){
     if(document.hidden) return;
-    x.fillStyle = "rgba(2,6,4,.10)";
+    x.fillStyle = "rgba(2,6,4,.12)";
     x.fillRect(0,0,c.width,c.height);
     x.font = fs + "px monospace";
+    x.shadowColor = "#00ff66";
+    x.shadowBlur = 8;
     for (let i=0;i<drops.length;i++){
       const ch = chars[Math.floor(Math.random()*chars.length)];
       const y = drops[i]*fs;
-      x.fillStyle = Math.random() > .985 ? "#ffffff" : "#00ff66";
+      const r = Math.random();
+      x.fillStyle = r > .985 ? "#ffffff" : (r > .85 ? "#7dffb0" : "#00ff6a");
       x.fillText(ch, i*fs, y);
       if (y > c.height && Math.random() > .975) drops[i] = 0;
       drops[i]++;
     }
+    x.shadowBlur = 0;
   }
   setInterval(draw, 50);
+})();
+
+/* ===== 1b. Нейросеть на фоне (узлы, связи, импульсы) ===== */
+(function(){
+  const c = document.getElementById("neural");
+  if(!c) return;
+  const x = c.getContext("2d");
+  let W=0, H=0, dpr = Math.min(devicePixelRatio || 1, 2);
+  let nodes = [], edges = [], pulses = [], clusters = [];
+
+  function rnd(a,b){ return a + Math.random()*(b-a); }
+
+  function build(){
+    W = innerWidth; H = innerHeight;
+    c.width = W*dpr; c.height = H*dpr;
+    c.style.width = W+"px"; c.style.height = H+"px";
+    x.setTransform(dpr,0,0,dpr,0,0);
+
+    // облако узлов
+    const count = Math.max(38, Math.round(W*H/26000));
+    nodes = [];
+    for(let i=0;i<count;i++){
+      nodes.push({
+        x: Math.random()*W, y: Math.random()*H,
+        vx: rnd(-.12,.12), vy: rnd(-.12,.12),
+        r: rnd(1.4, 3.4), ph: Math.random()*6.28
+      });
+    }
+    edges = [];
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+        const d=Math.hypot(dx,dy);
+        if(d < 170) edges.push([i,j,d]);
+      }
+    }
+    pulses = [];
+    for(let k=0;k<Math.max(6, edges.length/9);k++){
+      const e = edges[Math.floor(Math.random()*edges.length)];
+      if(e) pulses.push({e:e, t:Math.random(), sp:rnd(.003,.008)});
+    }
+    // «схемы нейросети» по бокам, как на фото: слои узлов
+    clusters = [];
+    const sides = [ {x: W*0.13, y: H*0.42}, {x: W*0.87, y: H*0.62} ];
+    sides.forEach(pos=>{
+      const layers = [4, 5, 4], gap = 46, step = 26;
+      const net = [];
+      layers.forEach((n, li)=>{
+        for(let i=0;i<n;i++){
+          net.push({x: pos.x + li*gap, y: pos.y + (i-(n-1)/2)*step, li:li});
+        }
+      });
+      clusters.push(net);
+    });
+  }
+
+  function draw(t){
+    if(document.hidden){ requestAnimationFrame(draw); return; }
+    x.clearRect(0,0,W,H);
+
+    // линии между узлами
+    for(const e of edges){
+      const a=nodes[e[0]], b=nodes[e[1]];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      const al=Math.max(0, 1 - d/170) * 0.55;
+      if(al<=0.02) continue;
+      x.strokeStyle="rgba(0,255,190,"+al.toFixed(3)+")";
+      x.lineWidth=1;
+      x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke();
+    }
+
+    // узлы
+    for(const n of nodes){
+      n.x+=n.vx; n.y+=n.vy;
+      if(n.x<0||n.x>W) n.vx*=-1;
+      if(n.y<0||n.y>H) n.vy*=-1;
+      const glow = 0.55 + 0.45*Math.sin(t/700 + n.ph);
+      x.shadowColor="#00ffd0"; x.shadowBlur=10*glow;
+      x.fillStyle="rgba(170,255,230,"+(0.55+0.4*glow).toFixed(2)+")";
+      x.beginPath(); x.arc(n.x,n.y,n.r,0,6.283); x.fill();
+    }
+    x.shadowBlur=0;
+
+    // импульсы по связям
+    for(const p of pulses){
+      const e=p.e; if(!e) continue;
+      const a=nodes[e[0]], b=nodes[e[1]];
+      p.t += p.sp;
+      if(p.t>1){ p.t=0; p.e=edges[Math.floor(Math.random()*edges.length)]; }
+      const px=a.x+(b.x-a.x)*p.t, py=a.y+(b.y-a.y)*p.t;
+      x.shadowColor="#b9ffe0"; x.shadowBlur=14;
+      x.fillStyle="#eafff6";
+      x.beginPath(); x.arc(px,py,2.4,0,6.283); x.fill();
+      x.shadowBlur=0;
+    }
+
+    // схемы нейросети по бокам
+    clusters.forEach(net=>{
+      for(const a of net){
+        for(const b of net){
+          if(b.li === a.li + 1){
+            x.strokeStyle="rgba(90,230,255,.30)";
+            x.lineWidth=1;
+            x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke();
+          }
+        }
+      }
+      net.forEach((n,i)=>{
+        const gold = n.li===0;
+        const pulse = 0.65 + 0.35*Math.sin(t/500 + i);
+        x.shadowColor = gold ? "#ffd27a" : "#7ee9ff";
+        x.shadowBlur = 12*pulse;
+        x.fillStyle = gold ? "rgba(255,214,130,.95)" : "rgba(150,235,255,.95)";
+        x.beginPath(); x.arc(n.x,n.y,4.2,0,6.283); x.fill();
+      });
+      x.shadowBlur=0;
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  build();
+  addEventListener("resize", build);
+  requestAnimationFrame(draw);
 })();
 
 /* ===== 2. Печатающийся терминал ===== */
